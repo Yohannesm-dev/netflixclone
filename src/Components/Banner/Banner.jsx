@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import requests from "../../Utility/requestUrls";
 import { Play, Info, CloudHail } from "lucide-react";
@@ -17,7 +16,7 @@ function Banner() {
 
       setBannerImage(
         request.data.results[
-          Math.floor(Math.random() * request.data.results.length)
+          Math.floor(Math.random() * request.data.results.length) //0.215*20 ~10.5 ~10
         ],
       );
     }
@@ -27,6 +26,11 @@ function Banner() {
   function truncate(str, n) {
     return str?.length > n ? str.substr(0, n - 1) + "..." : str;
   }
+
+
+  // 
+
+
   return (
     <div
       className={Styles.banner}
@@ -44,9 +48,7 @@ function Banner() {
 
         {/* description */}
         <h1 className={Styles.description}>
-
           {truncate(bannerImage?.overview, 140)}
-         
         </h1>
 
         {/* buttons */}

@@ -1,7 +1,7 @@
 .cardWrapper {
     position: relative;
-    width: 290px;
-    height: 198px;
+    width: 100%;
+    height: 128px;
     cursor: pointer;
     transition: transform 0.3s ease;
     overflow: visible;
@@ -9,8 +9,9 @@
 }
 
 .poster {
-    width: 227px;
-    height: 128px;
+    display: block;
+    width: 100%;
+    height: 100%;
     border-radius: 6px;
     object-fit: cover;
     transition: transform 0.3s ease;
@@ -20,9 +21,10 @@
 
 .hoverCard {
     position: absolute;
+    --shift: -50%;
     top: -50px; 
     left: 50%;
-    transform: translateX(-50%) scale(0.95);
+    transform: translateX(var(--shift)) scale(0.95);
     width: 320px; 
     min-height: 305px;
     height: auto;
@@ -49,8 +51,35 @@
 .cardWrapper:hover .hoverCard {
     opacity: 1;
     visibility: visible;
-    transform: translateX(-50%) scale(1); 
+    transform: translateX(var(--shift)) scale(1); 
     pointer-events: auto;
+    /* wait briefly so cards don't flash while the mouse passes over a row */
+    transition-delay: 0.2s;
+}
+
+/* keep the card inside the row at its left and right ends */
+.hoverCard.alignLeft {
+    --shift: 0%;
+    left: 0;
+}
+
+.hoverCard.alignRight {
+    --shift: 0%;
+    left: auto;
+    right: 0;
+}
+
+/* shown when a movie has no picture */
+.noImage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+    background: #2a2a2a;
+    color: white;
+    text-align: center;
+    font-weight: 600;
 }
 
 /* .hoverCard:hover { 

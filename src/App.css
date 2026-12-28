@@ -1,0 +1,5 @@
+/* Remove the browser's default white border around the page */
+body {
+  margin: 0;
+  background: black;
+}

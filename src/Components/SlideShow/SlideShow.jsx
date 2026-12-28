@@ -16,7 +16,12 @@ function SlideShow({ title, movies }) {
           modules={[Navigation]}
           navigation
           spaceBetween={10}
-          slidesPerView={5.8}
+          slidesPerView={2.2}
+          breakpoints={{
+            640: { slidesPerView: 3.2 },
+            900: { slidesPerView: 4.5 },
+            1200: { slidesPerView: 5.8 },
+          }}
         >
           {movies?.map((movie) => {
             return (

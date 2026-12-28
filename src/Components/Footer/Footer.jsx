@@ -9,10 +9,6 @@ function Footer() {
     ["Gift Cards", "Terms of Use", "Corporate Information"],
     ["Media Centre", "Privacy", "Contact Us"],
   ];
-  
-  const handleClick = () => {
-   alert("Welcome to Netflix");
-  };
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
@@ -49,21 +45,13 @@ function Footer() {
               ))}
             </div>
           ))}
-          <div className={styles.endLink}>
-            <div>
-              <button className={styles.power} onClick={handleClick}>
-                Powered by Netflify
-              </button>
-              <div>
-                <h2>hello</h2>
-              </div>
-            </div>
-            <div></div>
-          </div>
         </div>
 
         {/* Copyright */}
-        <p className={styles.copyright}>© 1997–2026 Netflix, Inc.</p>
+        <p className={styles.copyright}>
+          Student project, not affiliated with Netflix. This product uses the
+          TMDB API but is not endorsed or certified by TMDB.
+        </p>
       </div>
     </footer>
   );

@@ -1,102 +1,101 @@
+// import React from 'react'
 import { useEffect, useState } from "react";
-import logo from "../../assets/image/logo.png";
-import { Link } from "react-router";
-import { Search, Bell, User, ChevronDown } from "lucide-react";
-import Styles from "./Header.module.css";
-
+import logo from "../../assets/image/logo.png"
+import {Link} from "react-router"
+import {Search,Bell,User,ChevronDown} from "lucide-react"
+import styles from './Header.module.css'
 function Header() {
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isSearchOpen,setIsSearchOpen]=useState(false);
+  const [isProfileOpen, setIsProfileOpen]=useState(false);
 
-  //for blur
-  const [isScrolled, setIsScrolled] = useState(false);
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+  // for blur
+
+  const [isScrolled, setIsScrolled]=useState(false)
+
+  useEffect(()=> {
+    const handleScroll=()=>{
+      if(window.scrollY >50) {
+        setIsScrolled(true)
+      }else{
+        setIsScrolled(false)
       }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    }
+    window.addEventListener('scroll', handleScroll);
+    return ()=> window.removeEventListener('scroll', handleScroll)
+  },[])
 
   return (
-    <header className={`${Styles.header} ${isScrolled ? Styles.scrolled: ""}`}>
-      <div className={Styles.container}>
-        {/* Logo */}
-        <img className={Styles.logo} src={logo} alt="Netflix-Logo" />
-
-        {/* Navigation Links */}
-        <nav className={Styles.nav}>
-          <Link className={Styles.navLink} to="">
+    <header className={`${styles.header} ${isScrolled ? styles.scrolled:""}`}>
+      <div className={styles.container}>
+        {/* logo */}
+        <img className={styles.logo} src={logo} alt="" />
+        {/* navigation links */}
+        <nav className={styles.nav}>
+          <Link className={styles.navLink} href="">
             Home
           </Link>
-          <Link className={Styles.navLink} to="">
-            Shows
+          <Link className={styles.navLink} href="">
+            Tv Shows
           </Link>
-          <Link className={Styles.navLink} to="">
+          <Link className={styles.navLink} href="">
             Movies
           </Link>
-          <Link className={Styles.navLink} to="">
+          <Link className={styles.navLink} href="">
             New & Popular
           </Link>
-          <Link className={Styles.navLink} to="">
+          <Link className={styles.navLink} href="">
             My List
           </Link>
-          <Link className={Styles.navLink} to="">
-            Browse By Languages
+          <Link className={styles.navLink} href="">
+            Browse by Language
           </Link>
         </nav>
-
-        {/* Right Side Section */}
-
-        <div className={Styles.rightSection}>
-          <div className={Styles.searchContainer}>
+        {/* right side section */}
+        <div className={styles.rightSection}>
+          {/* search */}
+          <div className={styles.searchContainer}>
             <button
-              onClick={() => setIsSearchOpen(!isSearchOpen)}
-              className={StyleSheet.seachButton}
-            >
-              {/* search button */}
+            onClick={()=>setIsSearchOpen(! isSearchOpen)}
+             className={styles.searchButton}>
               <Search size={20} />
             </button>
-            {isSearchOpen && (
-              <input
-                type="text"
-                placeholder="search..."
-                className={Styles.searchInput}
-              />
-            )}
-          </div>
-          <button className={Styles.iconButton}>
-            {/* notification icon*/}
-            <Bell />
-            <span className={Styles.notificationBadge}>4</span>
-          </button>
 
-          {/* Profile */}
-          <div className={Styles.profileContainer}>
+            {
+              isSearchOpen && (
+                <input type="text" placeholder="movie title" className={styles.searchInput} />
+              )
+            }
+          </div>
+          {/* Notification */}
+          <button className={styles.iconButton}>
+            {/* notification icon */}
+            <Bell size={20} />
+            <span className={styles.notificationBadge}>4</span>
+          </button>
+          {/* profile */}
+          <div className={styles.profileContainer}>
             <button
-              onClick={() => setIsProfileOpen(!isProfileOpen)}
-              className={Styles.profileButton}
-            >
-              {/* userr icon */}
-              <div className={Styles.profileAvatar}>
-                {" "}
-                <User size={20} />{" "}
+            onClick={()=>setIsProfileOpen(!isProfileOpen)}
+             className={styles.profileButton}>
+              {/* user icon */}
+              <div className={styles.profileAvatar}>
+                <User size={20} />
               </div>
-              {/* dropdwon icon */}
               <ChevronDown size={20} />
+              {/* dropdown icon */}
             </button>
-            {isProfileOpen && (
-              <div className={Styles.profileMenu}>
-                <Link className={Styles.profileMenuItem}>Account</Link>
-                <Link className={Styles.profileMenuItem}>Help Center</Link>
-                <hr className={Styles.profileMenuDivider} />
-                <button className={Styles.profileMenuItem}>Sign Out</button>
-              </div>
-            )}
+
+            {
+              isProfileOpen && (
+                <div className={styles.profileMenu}>
+                  <Link className={styles.profileMenuItem}>Account</Link>
+                  <Link className={styles.profileMenuItem}>help Center</Link>
+                  <hr className={styles.profileMenuDivider} />
+                  <button className={styles.profileMenuItem}>Sign out</button>
+
+                </div>
+              )
+            }
           </div>
         </div>
       </div>
@@ -104,4 +103,4 @@ function Header() {
   );
 }
 
-export default Header;
+export default Header

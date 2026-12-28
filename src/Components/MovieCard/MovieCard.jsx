@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import styles from "../../Components/MovieCard/MovieCard.module.css";
 import { FaCirclePlay } from "react-icons/fa6";
 import { BsPlusCircle } from "react-icons/bs";
@@ -6,33 +6,50 @@ import { GoCheckCircleFill } from "react-icons/go";
 import { IoIosArrowDropdownCircle } from "react-icons/io";
 
 const IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
+const HOVER_CARD_WIDTH = 320;
 
 function MovieCard({ movie }) {
   let genres = ["Adventure", "Action", "Thriller"];
+  const [edgeClass, setEdgeClass] = useState("");
+  const title = movie?.title || movie?.name || "Untitled";
+  const imagePath = movie?.poster_path || movie?.backdrop_path;
+
+  // Keep the hover card inside the row when the movie is at either end
+  const handleMouseEnter = (e) => {
+    const card = e.currentTarget.getBoundingClientRect();
+    const row = e.currentTarget.closest(".swiper").getBoundingClientRect();
+    const overhang = (HOVER_CARD_WIDTH - card.width) / 2;
+    if (card.left - overhang < row.left) setEdgeClass(styles.alignLeft);
+    else if (card.right + overhang > row.right) setEdgeClass(styles.alignRight);
+    else setEdgeClass("");
+  };
+
   return (
-    <div className={styles.cardWrapper}>
+    <div className={styles.cardWrapper} onMouseEnter={handleMouseEnter}>
       {/* poster image */}
-      <img
-        className={styles.poster}
-        src={
-          movie?.poster_path
-            ? `${IMAGE_BASE}${movie.poster_path}`
-            : "/placeholder.png"
-        }
-        alt="poster image"
-      />
-      {/* hover card */}
-      <div className={styles.hoverCard}>
-        {/* image */}
+      {imagePath ? (
         <img
-          className={styles.hoverImage}
-          src={
-            movie?.poster_path
-              ? `${IMAGE_BASE}${movie.poster_path}`
-              : "/placeholder.png"
-          }
-          alt="hover image"
+          className={styles.poster}
+          src={`${IMAGE_BASE}${imagePath}`}
+          alt={title}
         />
+      ) : (
+        <div className={`${styles.poster} ${styles.noImage}`}>{title}</div>
+      )}
+      {/* hover card */}
+      <div className={`${styles.hoverCard} ${edgeClass}`}>
+        {/* image */}
+        {imagePath ? (
+          <img
+            className={styles.hoverImage}
+            src={`${IMAGE_BASE}${imagePath}`}
+            alt=""
+          />
+        ) : (
+          <div className={`${styles.hoverImage} ${styles.noImage}`}>
+            {title}
+          </div>
+        )}
         {/* badge */}
         <div className={styles.badge}>Recently added</div>
         {/* button row */}
